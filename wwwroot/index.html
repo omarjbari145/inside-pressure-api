@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Lufttryck Dashboard</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <main class="dashboard">
+        <header class="header">
+            <div>
+                <p class="eyebrow">MEASUREMENT SERVICE</p>
+                <h1>Lufttryck inomhus</h1>
+                <p class="subtitle">
+                    Senaste mätningen från InsidePressure-modulen
+                </p>
+            </div>
+
+            <div class="connection" id="connection-status">
+                <span class="status-dot"></span>
+                <span id="connection-label">Ansluter till API</span>
+            </div>
+        </header>
+
+        <section
+            class="pressure-card"
+            aria-label="Senaste lufttrycksmätningen">
+
+            <div class="card-top">
+                <div class="pressure-icon" aria-hidden="true">hPa</div>
+                <span class="sensor-category">INOMHUS</span>
+            </div>
+
+            <h2>Senaste mätning</h2>
+
+            <div class="measurement">
+                <span class="value" id="pressure-value">--</span>
+                <span class="unit" id="pressure-unit">hPa</span>
+            </div>
+
+            <p class="device" id="pressure-device">
+                Sensor: --
+            </p>
+
+            <p class="timestamp" id="pressure-time">
+                Inväntar mätdata
+            </p>
+
+            <p
+                class="card-status loading"
+                id="pressure-status"
+                aria-live="polite">
+                Hämtar mätning...
+            </p>
+        </section>
+
+        <footer class="footer">
+            <span>Uppdateras automatiskt var 5:e sekund</span>
+            <span id="last-refresh">Senaste kontroll: --</span>
+        </footer>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

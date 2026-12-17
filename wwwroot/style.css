@@ -1,0 +1,196 @@
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    font-family: Inter, "Segoe UI", Arial, sans-serif;
+    color: #172033;
+    background: #f3f6fa;
+}
+
+body {
+    min-height: 100vh;
+    margin: 0;
+}
+
+.dashboard {
+    width: min(760px, calc(100% - 40px));
+    margin: 0 auto;
+    padding: 64px 0;
+}
+
+.header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 32px;
+}
+
+.eyebrow {
+    margin: 0 0 10px;
+    color: #64748b;
+    font-size: 11px;
+    font-weight: 750;
+    letter-spacing: 0.16em;
+}
+
+h1 {
+    margin: 0;
+    font-size: clamp(30px, 6vw, 44px);
+    letter-spacing: -0.04em;
+}
+
+.subtitle {
+    margin: 10px 0 0;
+    color: #64748b;
+    font-size: 15px;
+}
+
+.connection {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    flex-shrink: 0;
+    padding: 10px 14px;
+    border: 1px solid #dce5e1;
+    border-radius: 999px;
+    background: #ffffff;
+    color: #526174;
+    font-size: 13px;
+    font-weight: 650;
+}
+
+.status-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #e5a13a;
+}
+
+.connection.online .status-dot {
+    background: #16a36a;
+    box-shadow: 0 0 0 4px #16a36a1c;
+}
+
+.connection.offline .status-dot {
+    background: #dc5656;
+    box-shadow: 0 0 0 4px #dc56561c;
+}
+
+.pressure-card {
+    padding: 30px;
+    border: 1px solid #e4eaf1;
+    border-radius: 20px;
+    background: #ffffff;
+    box-shadow: 0 10px 35px #1e293b0d;
+}
+
+.card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 28px;
+}
+
+.pressure-icon {
+    display: grid;
+    width: 54px;
+    height: 54px;
+    place-items: center;
+    border-radius: 15px;
+    background: #eee9ff;
+    color: #6d4fc2;
+    font-size: 15px;
+    font-weight: 800;
+}
+
+.sensor-category {
+    color: #8793a4;
+    font-size: 10px;
+    font-weight: 750;
+    letter-spacing: 0.13em;
+}
+
+h2 {
+    margin: 0;
+    color: #475569;
+    font-size: 15px;
+    font-weight: 650;
+}
+
+.measurement {
+    display: flex;
+    align-items: baseline;
+    gap: 9px;
+    margin: 14px 0 20px;
+}
+
+.value {
+    color: #142033;
+    font-size: clamp(48px, 10vw, 70px);
+    font-weight: 720;
+    letter-spacing: -0.055em;
+    font-variant-numeric: tabular-nums;
+}
+
+.unit {
+    color: #64748b;
+    font-size: 22px;
+    font-weight: 550;
+}
+
+.device,
+.timestamp {
+    margin: 8px 0;
+    color: #718096;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.card-status {
+    min-height: 18px;
+    margin: 20px 0 0;
+    font-size: 13px;
+    font-weight: 650;
+}
+
+.card-status.success {
+    color: #16845a;
+}
+
+.card-status.error {
+    color: #c04444;
+}
+
+.card-status.loading {
+    color: #8a96a7;
+}
+
+.footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 22px;
+    color: #7b8797;
+    font-size: 12px;
+}
+
+@media (max-width: 650px) {
+    .dashboard {
+        width: min(100% - 28px, 520px);
+        padding: 36px 0;
+    }
+
+    .header {
+        flex-direction: column;
+    }
+
+    .pressure-card {
+        padding: 24px;
+    }
+
+    .footer {
+        flex-direction: column;
+    }
+}
